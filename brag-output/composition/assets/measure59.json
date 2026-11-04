@@ -1,0 +1,53 @@
+{
+ "original": {
+  "diameter_px": 131,
+  "diameter_cm": 4.4252,
+  "bounding_rect": {
+   "x": 4,
+   "y": 144,
+   "w": 457,
+   "h": 131
+  },
+  "measurement_line": {
+   "x1": 232,
+   "y1": 144,
+   "x2": 232,
+   "y2": 275
+  },
+  "image_size": {
+   "w": 472,
+   "h": 296
+  },
+  "pixel_scale": 0.03378
+ },
+ "improved": {
+  "diameter_px": 82.0,
+  "diameter_cm": 2.7691,
+  "bounding_rect": {
+   "x": 4,
+   "y": 144,
+   "w": 457,
+   "h": 131
+  },
+  "measurement_line": {
+   "x1": 256,
+   "y1": 246,
+   "x2": 234,
+   "y2": 167
+  },
+  "ellipse": {
+   "cx": 244.7,
+   "cy": 206.6,
+   "major": 424.4,
+   "minor": 82.0,
+   "angle": 74.7
+  },
+  "image_size": {
+   "w": 472,
+   "h": 296
+  },
+  "pixel_scale": 0.03378,
+  "method": "ellipse"
+ },
+ "frame": 59
+}

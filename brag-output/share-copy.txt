@@ -1,0 +1,2 @@
+Introducing Aorta Viewer: drop in an ecography, get the aorta segmented, measured and rebuilt in 3D.
+Built with Mask R-CNN, FastAPI and Angular, from the bitsXlaMarató hackathon.

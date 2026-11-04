@@ -1,0 +1,160 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Ground","default":"#0f1117"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#e4e6ed"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#7c8aff"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/audio-env.js"></script>
+    <script src="assets/mesh/mesh-data.js"></script>
+    <style>
+      /* Aorta Viewer palette: the app's own custom properties (web/frontend/src/styles.css) */
+      :root {
+        --color-ground: #0f1117;
+        --color-ink: #e4e6ed;
+        --color-accent: #7c8aff;
+        --font-display: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --bg-primary: #0f1117;
+        --bg-secondary: #1a1d27;
+        --bg-tertiary: #242736;
+        --bg-hover: #2d3045;
+        --text-primary: #e4e6ed;
+        --text-secondary: #9ca0b0;
+        --text-muted: #8a8fa3; /* app: #6b7084, lifted for video contrast */
+        --accent: #7c8aff;
+        --accent-hover: #9da7ff;
+        --accent-dim: rgba(124, 138, 255, 0.12);
+        --border: #2d3045;
+        --teal: #4ecdc4;
+        --red: #ff6b6b;
+        --yellow: #f7b731;
+        --pink: #fc0373;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-display);
+      }
+      #ground {
+        position: absolute;
+        inset: 0;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-duxw"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21.3"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div data-hf-id="hf-7hg0" id="ground"></div>
+
+      <!-- Scene 1: Find the aorta (0 - 4.39) -->
+      <div data-hf-id="hf-sgp2"
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="4.39"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2: Drop it in (4.39 - 9.29) -->
+      <div data-hf-id="hf-mpa9"
+        id="upload"
+        data-composition-id="upload"
+        data-composition-src="compositions/upload.html"
+        data-start="4.39"
+        data-duration="4.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3: Same frame, two methods (9.29 - 14.20) -->
+      <div data-hf-id="hf-k91j"
+        id="measure"
+        data-composition-id="measure"
+        data-composition-src="compositions/measure.html"
+        data-start="9.29"
+        data-duration="4.91"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4: Both meshes, then the name (14.20 - 21.30) -->
+      <div data-hf-id="hf-ei5h"
+        id="mesh"
+        data-composition-id="mesh"
+        data-composition-src="compositions/mesh.html"
+        data-start="14.2"
+        data-duration="7.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Music bed: vol-12, 109.96 BPM. Fade in under the hook, fade out across the last hold. -->
+      <audio data-hf-id="hf-00rn"
+        id="bg-music"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="21.3"
+        data-track-index="10"
+        data-volume="0.3"
+        data-fade-in="0.8"
+        data-fade-out="2"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- SFX: sparse, quiet, each on a visible action. Own track-index per overlapping clip. -->
+      <!-- scene 1: scan-line / mask bloom (beat-grid 2.73s) -->
+      <audio data-hf-id="hf-08wj" id="sfx-bloom" data-start="2.7" data-duration="0.2" data-track-index="11" data-volume="0.5" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <!-- scene 2: file lands in the drop zone (beat-grid 4.91s) -->
+      <audio data-hf-id="hf-5jdm" id="sfx-drop" data-start="4.88" data-duration="0.2" data-track-index="12" data-volume="0.7" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <!-- scene 2: Start Processing click (beat-grid 5.46s) -->
+      <audio data-hf-id="hf-71bz" id="sfx-click-start" data-start="5.46" data-duration="0.1" data-track-index="13" data-volume="0.8" src="assets/sfx/interface/click_003.ogg"></audio>
+      <!-- scene 3: Measure Diameter clicks -->
+      <audio data-hf-id="hf-zubx" id="sfx-click-orig" data-start="11.11" data-duration="0.1" data-track-index="14" data-volume="0.8" src="assets/sfx/interface/click_002.ogg"></audio>
+      <audio data-hf-id="hf-m7mp" id="sfx-click-impr" data-start="11.69" data-duration="0.1" data-track-index="15" data-volume="0.8" src="assets/sfx/interface/click_003.ogg"></audio>
+      <!-- scene 4: title lands (strong cue 18.56s) -->
+      <audio data-hf-id="hf-uoyp" id="sfx-title" data-start="18.5" data-duration="0.3" data-track-index="16" data-volume="0.55" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The scenes own all the motion; the root only holds the clock.
+      tl.set({}, {}, 21.3);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

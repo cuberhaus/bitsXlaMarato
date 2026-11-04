@@ -1,0 +1,186 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f1117;
+      font-family: "Inter", sans-serif;
+    }
+    #h-all {
+      position: absolute;
+      inset: 0;
+    }
+    #h-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 62% 72%;
+    }
+    .h-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    #h-ovwrap {
+      position: absolute;
+      inset: 0;
+    }
+    /* a soft local pool of the app's periwinkle over the vessel, breathing with the music bed */
+    #h-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        ellipse 820px 320px at 1130px 790px,
+        rgba(72, 84, 255, 0.55),
+        rgba(72, 84, 255, 0) 72%
+      );
+    }
+    #h-scan {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 1080px;
+      opacity: 0;
+      background: #9da7ff;
+      box-shadow: 0 0 26px 7px rgba(124, 138, 255, 0.55);
+    }
+    /* keeps the hook line legible over speckle without a full-frame gradient */
+    #h-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 1000px 420px at 330px 230px,
+        rgba(15, 17, 23, 0.82),
+        rgba(15, 17, 23, 0) 72%
+      );
+    }
+    .h-line-host {
+      position: absolute;
+      left: 200px;
+      top: 150px;
+      width: 1400px;
+      height: 130px;
+    }
+    .h-line {
+      display: inline-block;
+      font-size: 96px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      line-height: 1.1;
+      color: #e4e6ed;
+      white-space: nowrap;
+    }
+    .h-hl {
+      color: #9da7ff;
+    }
+  </style>
+
+  <div data-hf-id="hf-ktv8" id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-903t" id="h-all">
+      <div data-hf-id="hf-suuy" id="h-stage">
+        <video data-hf-id="hf-fxck"
+          id="h-raw"
+          class="clip h-vid"
+          data-start="0"
+          data-duration="4.39"
+          data-track-index="0"
+          muted
+          playsinline
+          src="assets/footage/us_raw_hero.mp4"
+        ></video>
+        <div data-hf-id="hf-fm3v" id="h-ovwrap">
+          <video data-hf-id="hf-jzn0"
+            id="h-ov"
+            class="clip h-vid"
+            data-start="0"
+            data-duration="4.39"
+            data-track-index="1"
+            muted
+            playsinline
+            src="assets/footage/us_overlay_hero.mp4"
+          ></video>
+        </div>
+        <div data-hf-id="hf-0qrf" id="h-glow"></div>
+        <div data-hf-id="hf-vxx7" id="h-scan"></div>
+      </div>
+      <div data-hf-id="hf-ni3u" id="h-scrim"></div>
+
+      <div data-hf-id="hf-gt88" id="h-l1" class="clip h-line-host" data-start="0" data-duration="2.75" data-track-index="2">
+        <span data-hf-id="hf-79b0" class="h-line" id="h-l1-text">Find the <span data-hf-id="hf-b43l" class="h-hl">aorta.</span></span>
+      </div>
+      <div data-hf-id="hf-ubzv" id="h-l2" class="clip h-line-host" data-start="2.65" data-duration="1.74" data-track-index="3">
+        <span data-hf-id="hf-re1u" class="h-line" id="h-l2-text"><span data-hf-id="hf-tm4u" class="h-hl">Mask R-CNN</span> found it.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const GLOBAL_START = 0; // this scene starts at 0s on the main timeline
+      const ENV = window.__AUDIO_ENV;
+      const env = (key, t) => {
+        const a = ENV[key];
+        const i = Math.max(0, Math.min(a.length - 1, Math.round((GLOBAL_START + t) * ENV.fps)));
+        return a[i];
+      };
+
+      // slow push-in on the footage (the footage is already a slowed cine loop)
+      tl.fromTo("#h-stage", { scale: 1.0 }, { scale: 1.045, duration: 4.39, ease: "sine.inOut" }, 0);
+
+      // hook line: blur-in, hold, blur-swap into the payoff line
+      tl.fromTo(
+        "#h-l1-text",
+        { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" },
+        0.35
+      );
+      tl.to("#h-l1-text", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 2.57);
+
+      // beat-locked: 2.73s - the scan line sweeps and reveals the real mask behind it
+      const sweep = { p: 0 };
+      tl.set("#h-ovwrap", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#h-scan", { x: 0, opacity: 0 }, 0);
+      tl.to(
+        sweep,
+        {
+          p: 1,
+          duration: 0.95,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            const p = sweep.p;
+            document.getElementById("h-ovwrap").style.clipPath = "inset(0 " + ((1 - p) * 100).toFixed(3) + "% 0 0)";
+            gsap.set("#h-scan", { x: p * 1920 });
+          },
+        },
+        2.73
+      );
+      tl.to("#h-scan", { opacity: 1, duration: 0.12, ease: "power1.out" }, 2.73);
+      tl.to("#h-scan", { opacity: 0, duration: 0.18, ease: "power1.in" }, 3.5);
+
+      tl.fromTo(
+        "#h-l2-text",
+        { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+        2.72
+      );
+
+      // audio-reactive: the pool of light under the mask breathes with the bass of the bed
+      tl.set("#h-glow", { opacity: 0 }, 0);
+      for (let t = 3.5; t < 4.15; t += 0.1) {
+        const v = 0.1 + 0.26 * env("bass", t);
+        tl.to("#h-glow", { opacity: v, duration: 0.1, ease: "none" }, t);
+      }
+
+      // seam: soft fade into the shared dark ground
+      tl.to("#h-all", { opacity: 0, duration: 0.24, ease: "power2.in" }, 4.15);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

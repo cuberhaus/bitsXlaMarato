@@ -1,0 +1,534 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f1117;
+      font-family: "Inter", sans-serif;
+    }
+    /* The app at 1.5x: every size below is the app's own CSS value (rem -> em) on a 24px base. */
+    #u-all {
+      position: absolute;
+      inset: 0;
+    }
+    #u-cam {
+      position: absolute;
+      inset: 0;
+      font-size: 24px;
+      color: #e4e6ed;
+      line-height: 1.5;
+      transform-origin: 960px 640px;
+    }
+    .u-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75em 1.5em;
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3045;
+    }
+    .u-brand h1 {
+      display: inline;
+      font-size: 1.15em;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .u-subtitle {
+      color: #9ca0b0;
+      font-size: 0.82em;
+      margin-left: 0.625em;
+    }
+    .u-status {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+    }
+    .u-badge {
+      font-size: 0.78em;
+      font-family: "JetBrains Mono", monospace;
+      padding: 0.2em 0.65em;
+      border-radius: 0.26em;
+      background: rgba(78, 205, 196, 0.12);
+      color: #4ecdc4;
+    }
+    .u-main {
+      padding: 1.5em 0 0;
+      width: 1360px;
+      margin: 0 auto;
+    }
+    .u-compile {
+      background: #1a1d27;
+      border: 1px solid rgba(78, 205, 196, 0.15);
+      border-radius: 0.625em;
+      padding: 1.25em 1.5em;
+      margin-bottom: 1.25em;
+    }
+    .u-compile-header {
+      display: flex;
+      align-items: center;
+      gap: 0.875em;
+      margin-bottom: 0.75em;
+    }
+    .u-check {
+      width: 1.5em;
+      height: 1.5em;
+      border-radius: 50%;
+      background: rgba(78, 205, 196, 0.15);
+      color: #4ecdc4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8em;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .u-compile-title {
+      font-size: 28px;
+      font-weight: 600;
+      color: #4ecdc4;
+      margin: 0;
+    }
+    .u-compile-sub {
+      font-size: 0.78em;
+      color: #9ca0b0;
+      margin: 0.125em 0 0;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .u-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375em;
+      padding-left: 2.375em;
+      margin-bottom: 0.875em;
+    }
+    .u-step {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      font-size: 0.82em;
+      color: #8a8fa3;
+    }
+    .u-step-icon {
+      width: 1em;
+      text-align: center;
+      font-size: 0.75em;
+    }
+    .u-explain {
+      padding-left: 2.375em;
+      font-size: 0.78em;
+      color: #9ca0b0;
+    }
+    #u-stage {
+      display: grid;
+      justify-items: center;
+      align-items: start;
+      padding-top: 0.5em;
+    }
+    #u-upload,
+    #u-job {
+      grid-area: 1 / 1;
+      width: 100%;
+    }
+    #u-upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5em;
+      padding: 1.5em 2.5em 2.5em;
+    }
+    .u-drop {
+      width: 31.25em;
+      border: 2px dashed #2d3045;
+      border-radius: 0.75em;
+      padding: 2.4em 1.5em;
+      text-align: center;
+    }
+    .u-drop-icon {
+      width: 3em;
+      height: 3em;
+      margin: 0 auto 0.5em;
+    }
+    .u-drop-text {
+      color: #9ca0b0;
+      font-size: 0.95em;
+    }
+    .u-drop-hint {
+      color: #7c8aff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85em;
+      margin-top: 0.5em;
+      height: 1.5em;
+    }
+    .u-params {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75em;
+      width: 31.25em;
+    }
+    .u-param {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+      color: #9ca0b0;
+      font-size: 0.85em;
+    }
+    .u-range {
+      position: relative;
+      flex: 1;
+      height: 0.3em;
+      border-radius: 0.2em;
+      background: #2d3045;
+    }
+    .u-range-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 88.9%;
+      border-radius: 0.2em;
+      background: #7c8aff;
+    }
+    .u-range-thumb {
+      position: absolute;
+      left: 88.9%;
+      top: 50%;
+      width: 1em;
+      height: 1em;
+      margin: -0.5em 0 0 -0.5em;
+      border-radius: 50%;
+      background: #7c8aff;
+    }
+    .u-param-value {
+      font-family: "JetBrains Mono", monospace;
+      color: #7c8aff;
+      min-width: 2.25em;
+      font-size: 1.1em;
+    }
+    .u-check-box {
+      width: 1em;
+      height: 1em;
+      border-radius: 0.2em;
+      background: #7c8aff;
+      color: #fff;
+      font-size: 0.8em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    #u-btn {
+      background: #7c8aff;
+      color: #0f1117;
+      border: none;
+      padding: 0.5em 1.8em;
+      border-radius: 0.4em;
+      font-size: 28px;
+      font-weight: 600;
+      font-family: "Inter", sans-serif;
+    }
+    #u-job {
+      padding: 1.5em 2.5em;
+      display: flex;
+      justify-content: center;
+    }
+    .u-job-card {
+      width: 40em;
+      padding: 1.25em;
+      border-radius: 0.5em;
+      background: #1a1d27;
+      border: 1px solid #2d3045;
+    }
+    .u-job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75em;
+    }
+    #u-state {
+      font-size: 28px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.19em 0.625em;
+      border-radius: 0.25em;
+      background: rgba(124, 138, 255, 0.12);
+      color: #7c8aff;
+    }
+    #u-ptext {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #9ca0b0;
+    }
+    .u-bar-wrap {
+      height: 0.75em;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 0.375em;
+      overflow: hidden;
+      margin-bottom: 0.625em;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    #u-bar {
+      height: 100%;
+      width: 2%;
+      background: linear-gradient(90deg, #6c63ff, #4ecdc4);
+      border-radius: 0.375em;
+    }
+    #u-msg {
+      font-size: 0.85em;
+      color: #9ca0b0;
+    }
+    /* drag chip + cursor */
+    #u-chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.5em 0.9em;
+      background: #242736;
+      border: 1px solid #3a3e58;
+      border-radius: 0.5em;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8em;
+      color: #e4e6ed;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+    #u-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+    }
+    /* caption sits outside the camera so it never scales */
+    #u-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 92px;
+      display: flex;
+      justify-content: center;
+    }
+    .u-cap-pill {
+      padding: 22px 52px 24px;
+      border-radius: 18px;
+      background: rgba(15, 17, 23, 0.9);
+      border: 1px solid #2d3045;
+      text-align: center;
+    }
+    .u-cap-1 {
+      font-size: 54px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #e4e6ed;
+      line-height: 1.15;
+    }
+    .u-cap-2 {
+      margin-top: 4px;
+      font-size: 30px;
+      font-weight: 400;
+      color: #9ca0b0;
+      font-family: "JetBrains Mono", monospace;
+    }
+  </style>
+
+  <div data-hf-id="hf-jd5q" id="root" data-composition-id="upload" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-rj68" id="u-all">
+      <div data-hf-id="hf-7p48" id="u-cam">
+        <header data-hf-id="hf-kms7" class="u-topbar" data-layout-ignore>
+          <div data-hf-id="hf-f73t" class="u-brand">
+            <h1 data-hf-id="hf-jznj">Aorta Viewer</h1>
+            <span data-hf-id="hf-d2i9" class="u-subtitle">Ecography Segmentation + 3D</span>
+          </div>
+          <div data-hf-id="hf-zixc" class="u-status">
+            <span data-hf-id="hf-o7k8" class="u-badge">NVIDIA GeForce RTX 5090 Laptop GPU</span>
+          </div>
+        </header>
+
+        <main data-hf-id="hf-izjp" class="u-main">
+          <div data-hf-id="hf-ymb9" class="u-compile">
+            <div data-hf-id="hf-8rn9" class="u-compile-header">
+              <div data-hf-id="hf-eg97" class="u-check">&#10003;</div>
+              <div data-hf-id="hf-yeow">
+                <h2 data-hf-id="hf-x8sh" class="u-compile-title">Model optimized and ready</h2>
+                <p data-hf-id="hf-svy5" class="u-compile-sub" data-layout-ignore>NVIDIA GeForce RTX 5090 Laptop GPU &mdash; FP16 + batched pipeline</p>
+              </div>
+            </div>
+            <div data-hf-id="hf-7vdq" class="u-steps" data-layout-ignore>
+              <div data-hf-id="hf-6ic4" class="u-step"><span data-hf-id="hf-5pyy" class="u-step-icon">&#10003;</span><span data-hf-id="hf-o0yl">Load model weights</span></div>
+              <div data-hf-id="hf-fwbw" class="u-step"><span data-hf-id="hf-u1cu" class="u-step-icon">&#10003;</span><span data-hf-id="hf-djbt">Transfer to GPU</span></div>
+              <div data-hf-id="hf-epet" class="u-step"><span data-hf-id="hf-ufnv" class="u-step-icon">&#10003;</span><span data-hf-id="hf-k473">Warm up &amp; cuDNN autotuning</span></div>
+            </div>
+            <div data-hf-id="hf-cyml" class="u-explain" data-layout-ignore>What is this?</div>
+          </div>
+
+          <div data-hf-id="hf-fay3" id="u-stage">
+            <div data-hf-id="hf-l4uw" id="u-upload">
+              <div data-hf-id="hf-ki5a" id="u-drop" class="u-drop">
+                <svg data-hf-id="hf-pnjg" class="u-drop-icon" viewBox="0 0 48 48" fill="none" stroke="#9ca0b0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                  <rect data-hf-id="hf-0d64" x="4" y="12" width="28" height="24" rx="4"></rect>
+                  <path data-hf-id="hf-uhku" d="M32 21l12-7v20l-12-7z"></path>
+                </svg>
+                <p data-hf-id="hf-s79h" class="u-drop-text" data-layout-ignore>Drop ecography video here or click to browse</p>
+                <p data-hf-id="hf-h1cx" id="u-hint" class="u-drop-hint" data-layout-ignore>ecography_S1.avi</p>
+              </div>
+              <div data-hf-id="hf-49n9" class="u-params" data-layout-ignore>
+                <div data-hf-id="hf-h7kt" class="u-param">
+                  <span data-hf-id="hf-y6i2">Confidence Threshold</span>
+                  <div data-hf-id="hf-3x2h" class="u-range"><div data-hf-id="hf-mcl1" class="u-range-fill"></div><div data-hf-id="hf-1mfy" class="u-range-thumb"></div></div>
+                  <span data-hf-id="hf-w3pn" class="u-param-value">0.9</span>
+                </div>
+                <div data-hf-id="hf-ship" class="u-param">
+                  <span data-hf-id="hf-qmaa" class="u-check-box">&#10003;</span>
+                  <span data-hf-id="hf-gkzf">Apply default crop (296x472)</span>
+                </div>
+              </div>
+              <button data-hf-id="hf-q62c" id="u-btn" type="button">Start Processing</button>
+            </div>
+
+            <div data-hf-id="hf-f0p4" id="u-job">
+              <div data-hf-id="hf-8vbi" class="u-job-card">
+                <div data-hf-id="hf-k3jm" class="u-job-head">
+                  <span data-hf-id="hf-mju1" id="u-state">Running Inference</span>
+                  <span data-hf-id="hf-kxj8" id="u-ptext">0 / 101 (0%)</span>
+                </div>
+                <div data-hf-id="hf-ni5i" class="u-bar-wrap"><div data-hf-id="hf-2eu2" id="u-bar"></div></div>
+                <p data-hf-id="hf-0jj7" id="u-msg" data-layout-ignore>Processing frame 0/101</p>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <div data-hf-id="hf-bu9t" id="u-chip">
+          <svg data-hf-id="hf-hv9q" width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="#7c8aff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+            <rect data-hf-id="hf-tf7o" x="4" y="12" width="28" height="24" rx="4"></rect>
+            <path data-hf-id="hf-9vmq" d="M32 21l12-7v20l-12-7z"></path>
+          </svg>
+          <span data-hf-id="hf-i2h2">ecography_S1.avi</span>
+        </div>
+        <svg data-hf-id="hf-3hv9" id="u-cursor" viewBox="0 0 30 30">
+          <path data-hf-id="hf-7oep" d="M5 3 L5 24 L10.2 19.2 L14 27 L17.4 25.5 L13.7 17.8 L21 17.8 Z" fill="#ffffff" stroke="#0f1117" stroke-width="1.8" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+
+      <div data-hf-id="hf-l2rx" id="u-cap">
+        <div data-hf-id="hf-v6uq" class="u-cap-pill">
+          <div data-hf-id="hf-b5sh" id="u-cap-1" class="u-cap-1">101 frames in ~5 s</div>
+          <div data-hf-id="hf-q9va" id="u-cap-2" class="u-cap-2">on an RTX 5090</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+
+      // ---- measure the layout once, before building any tween -------------------------------
+      const cam = $("u-cam").getBoundingClientRect();
+      const k = $("u-cam").offsetWidth / cam.width; // 1 at render; corrects a scaled preview stage
+      const rel = (el) => {
+        const r = el.getBoundingClientRect();
+        return { x: (r.left - cam.left) * k, y: (r.top - cam.top) * k, w: r.width * k, h: r.height * k };
+      };
+      const dz = rel($("u-drop"));
+      const btn = rel($("u-btn"));
+      const dzC = { x: dz.x + dz.w / 2, y: dz.y + dz.h / 2 };
+      const btnC = { x: btn.x + btn.w / 2, y: btn.y + btn.h / 2 };
+
+      // ---- scene in -------------------------------------------------------------------------
+      tl.fromTo("#u-all", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#u-cam", { scale: 1.0 }, { scale: 1.0, duration: 0.01 }, 0);
+
+      // camera: open on the whole app, then dive toward the upload area
+      tl.to("#u-cam", { scale: 1.08, x: 0, y: -30, duration: 0.8, ease: "power2.inOut" }, 0.15);
+
+      // ---- drag the file in (lands on beat-grid 4.91s -> local 0.52s) -----------------------
+      const chipStart = { x: dzC.x + 360, y: dzC.y - 250 };
+      const chipEnd = { x: dzC.x - 100, y: dzC.y - 20 };
+      tl.set("#u-chip", { x: chipStart.x, y: chipStart.y, opacity: 0, scale: 1 }, 0);
+      tl.set("#u-cursor", { x: chipStart.x - 6, y: chipStart.y - 4, opacity: 0 }, 0);
+      tl.to("#u-chip", { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.05);
+      tl.to("#u-cursor", { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.05);
+      tl.to("#u-chip", { x: chipEnd.x, y: chipEnd.y, duration: 0.47, ease: "power3.out" }, 0.05);
+      tl.to("#u-cursor", { x: chipEnd.x - 6, y: chipEnd.y - 4, duration: 0.47, ease: "power3.out" }, 0.05);
+      // dragging state on the drop zone (the app's .dragging)
+      tl.to("#u-drop", { borderColor: "#7c8aff", backgroundColor: "rgba(124,138,255,0.12)", duration: 0.2, ease: "power1.out" }, 0.28);
+      // landing: chip is absorbed, filename appears in the app's mono accent text
+      tl.to("#u-chip", { opacity: 0, scale: 0.9, duration: 0.14, ease: "power2.in" }, 0.5);
+      tl.to("#u-drop", { borderColor: "#2d3045", backgroundColor: "rgba(124,138,255,0)", duration: 0.3, ease: "power1.out" }, 0.55);
+      tl.fromTo("#u-hint", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.52);
+      // button enables once a file is selected (app: disabled -> opacity .5)
+      tl.fromTo("#u-btn", { opacity: 0.5 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0.55);
+
+      // ---- cursor to Start Processing, click (beat-grid 5.46s -> local 1.07s) ---------------
+      tl.to("#u-cursor", { x: btnC.x + 6, y: btnC.y + 8, duration: 0.45, ease: "power2.inOut" }, 0.6);
+      tl.to("#u-btn", { scale: 0.95, duration: 0.07, ease: "power2.out" }, 1.07);
+      tl.to("#u-btn", { scale: 1, duration: 0.18, ease: "power2.out" }, 1.14);
+      tl.to("#u-cursor", { scale: 0.88, duration: 0.07, ease: "power2.out" }, 1.07);
+      tl.to("#u-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 1.14);
+
+      // ---- upload swaps for the job-status card -------------------------------------------
+      tl.to("#u-upload", { opacity: 0, y: -10, duration: 0.22, ease: "power2.in" }, 1.22);
+      tl.to("#u-cursor", { opacity: 0, duration: 0.2, ease: "power1.in" }, 1.28);
+      tl.set("#u-job", { opacity: 0 }, 0);
+      tl.fromTo("#u-job", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.32);
+      // camera re-centres on the job card
+      tl.to("#u-cam", { scale: 1.1, x: 0, y: -10, duration: 0.7, ease: "power2.inOut" }, 1.25);
+
+      // ---- progress: 0 -> 101 frames -------------------------------------------------------
+      const prog = { n: 0 };
+      tl.to(
+        prog,
+        {
+          n: 101,
+          duration: 1.4,
+          ease: "power1.inOut",
+          onUpdate: function () {
+            const n = Math.round(prog.n);
+            const pct = Math.round((n / 101) * 100);
+            $("u-ptext").textContent = n + " / 101 (" + pct + "%)";
+            $("u-bar").style.width = Math.max(2, (n / 101) * 100) + "%";
+            if (n < 101) $("u-msg").textContent = "Processing frame " + n + "/101";
+          },
+        },
+        1.5
+      );
+      // done: badge flips to the app's teal "Complete"
+      tl.call(
+        function () {
+          $("u-state").textContent = "Complete";
+          $("u-msg").textContent = "Processing complete";
+        },
+        [],
+        2.92
+      );
+      tl.to("#u-state", { backgroundColor: "rgba(78,205,196,0.12)", color: "#4ecdc4", duration: 0.2, ease: "power1.out" }, 2.92);
+
+      // ---- caption: 101 frames in ~5 s (PERFORMANCE.md) -------------------------------------
+      tl.fromTo(
+        "#u-cap-1",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" },
+        3.0
+      );
+      tl.fromTo(
+        "#u-cap-2",
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" },
+        3.15
+      );
+      tl.set(".u-cap-pill", { opacity: 0 }, 0);
+      tl.fromTo(".u-cap-pill", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 2.95);
+
+      // ---- seam out -----------------------------------------------------------------------
+      tl.to("#u-all", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.6);
+
+      window.__timelines["upload"] = tl;
+    })();
+  </script>
+</template>

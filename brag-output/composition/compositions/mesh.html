@@ -1,0 +1,311 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f1117;
+      font-family: "Inter", sans-serif;
+    }
+    #x-all {
+      position: absolute;
+      inset: 0;
+    }
+    .x-card {
+      position: absolute;
+      top: 118px;
+      width: 860px;
+      padding: 24px;
+      font-size: 24px;
+      line-height: 1.5;
+      color: #e4e6ed;
+      background: #1a1d27;
+      border: 1px solid #2d3045;
+      border-radius: 14px;
+    }
+    #x-card-o {
+      left: 80px;
+    }
+    #x-card-i {
+      left: 980px;
+    }
+    .x-title {
+      font-size: 28px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8a8fa3;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .x-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .x-btn {
+      background: #7c8aff;
+      color: #0f1117;
+      border-radius: 6px;
+      padding: 7px 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+    .x-hint {
+      font-size: 0.8em;
+      color: #8a8fa3;
+    }
+    .x-wrap {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2d3045;
+    }
+    .x-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* title lockup */
+    #x-halo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1200px;
+      height: 640px;
+      opacity: 0;
+      background: radial-gradient(ellipse 520px 260px at 500px 320px, rgba(124, 138, 255, 0.32), rgba(124, 138, 255, 0) 72%);
+    }
+    #x-title {
+      position: absolute;
+      left: 200px;
+      top: 372px;
+      width: 900px;
+    }
+    #x-brand {
+      font-size: 136px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: #e4e6ed;
+      white-space: nowrap;
+    }
+    .x-w {
+      display: inline-block;
+    }
+    #x-sub {
+      margin-top: 14px;
+      font-size: 44px;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+      color: #9ca0b0;
+      white-space: nowrap;
+    }
+    #x-tag {
+      margin-top: 30px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+      color: #7c8aff;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div data-hf-id="hf-cjcu" id="root" data-composition-id="mesh" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-pjax" id="x-all">
+      <div data-hf-id="hf-swru" id="x-halo"></div>
+
+      <section data-hf-id="hf-2zne" id="x-card-o" class="x-card">
+        <h2 data-hf-id="hf-w9g8" class="x-title" id="x-title-o">3D Model &mdash; Original</h2>
+        <div data-hf-id="hf-5s46" class="x-toolbar" id="x-tool-o" data-layout-ignore>
+          <span data-hf-id="hf-uc3a" class="x-btn">Regenerate</span>
+          <span data-hf-id="hf-4vu0" class="x-hint">Drag to rotate, scroll to zoom</span>
+        </div>
+        <div data-hf-id="hf-q2hu" class="x-wrap" id="x-wrap-o"><canvas data-hf-id="hf-b6vk" id="x-cv-o"></canvas></div>
+      </section>
+
+      <section data-hf-id="hf-jg9w" id="x-card-i" class="x-card">
+        <h2 data-hf-id="hf-pjgx" class="x-title" id="x-title-i">3D Model &mdash; Improved</h2>
+        <div data-hf-id="hf-doc8" class="x-toolbar" id="x-tool-i" data-layout-ignore>
+          <span data-hf-id="hf-9dei" class="x-btn">Regenerate</span>
+          <span data-hf-id="hf-lctc" class="x-hint">Drag to rotate, scroll to zoom</span>
+        </div>
+        <div data-hf-id="hf-6j4c" class="x-wrap" id="x-wrap-i"><canvas data-hf-id="hf-3ani" id="x-cv-i"></canvas></div>
+      </section>
+
+      <div data-hf-id="hf-gyhq" id="x-title" class="clip" data-start="4.3" data-duration="2.8" data-track-index="2">
+        <div data-hf-id="hf-gcdb" id="x-brand"><span data-hf-id="hf-gn4p" class="x-w" id="x-w1">Aorta</span> <span data-hf-id="hf-la6x" class="x-w" id="x-w2">Viewer</span></div>
+        <div data-hf-id="hf-hifu" id="x-sub">Ecography Segmentation + 3D</div>
+        <div data-hf-id="hf-cwht" id="x-tag">bitsXlaMarat&oacute;</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // heavy setup (two 70k-face meshes): tell the renderer to wait for it
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    window.__hf.buildReady["mesh"] = new Promise(function (resolve) {
+      window.__xMeshResolve = resolve;
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from "./assets/vendor/three/three.module.min.js";
+
+    const D = window.__MESH_DATA;
+    const GLOBAL_START = 14.2;
+    const ENV = window.__AUDIO_ENV;
+    const env = (key, t) => {
+      const a = ENV[key];
+      const i = Math.max(0, Math.min(a.length - 1, Math.round((GLOBAL_START + t) * ENV.fps)));
+      return a[i];
+    };
+
+    const bin = (s) => {
+      const raw = atob(s);
+      const u8 = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+      return u8.buffer;
+    };
+    function geometryFrom(d) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(bin(d.v)), 3));
+      g.setIndex(new THREE.BufferAttribute(d.u32 ? new Uint32Array(bin(d.i)) : new Uint16Array(bin(d.i)), 1));
+      // the app loads an STL (no shared vertices): flat per-face normals. Same here.
+      const flat = g.toNonIndexed();
+      flat.computeVertexNormals();
+      g.dispose();
+      return flat;
+    }
+
+    function makeView(canvasId, data, color, rimColor) {
+      const canvas = document.getElementById(canvasId);
+      const W = canvas.parentElement.clientWidth || 810;
+      const H = canvas.parentElement.clientHeight || 598;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.max(1.25, window.devicePixelRatio || 1)); // 1.25 at 1080p; follows the device ratio for --resolution 4k
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 20);
+      camera.position.set(0, 0.02, 1.95);
+      camera.lookAt(0, 0, 0);
+
+      // the app's three-light rig (ambient + key + back), scaled for three r177's physical units
+      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      const key = new THREE.DirectionalLight(0xffffff, 2.6);
+      key.position.set(1, 2, 3);
+      scene.add(key);
+      const back = new THREE.DirectionalLight(0xffffff, 0.9);
+      back.position.set(-1, -2, -3);
+      scene.add(back);
+      const rim = new THREE.DirectionalLight(rimColor, 0.0);
+      rim.position.set(-3, 0.8, -1.2);
+      scene.add(rim);
+
+      const material = new THREE.MeshPhongMaterial({
+        color,
+        specular: 0x444444,
+        shininess: 40,
+        side: THREE.DoubleSide,
+      });
+      const mesh = new THREE.Mesh(geometryFrom(data), material);
+      mesh.scale.y = -1; // image rows run downward; keep the vessel the way up the ultrasound shows it
+      const group = new THREE.Group();
+      group.add(mesh);
+      scene.add(group);
+      return { renderer, scene, camera, group, rim };
+    }
+
+    const viewO = makeView("x-cv-o", D.original, 0xfc0373, 0xfc0373);
+    const viewI = makeView("x-cv-i", D.improved, 0x4ecdc4, 0x7c8aff);
+
+    function render(t) {
+      const ry = 0.3 + 0.85 * Math.sin(t * 0.9);
+      const rx = -0.3;
+      for (const v of [viewO, viewI]) {
+        v.group.rotation.set(rx, ry, 0);
+      }
+      // audio-reactive: the rim light on the improved mesh breathes with the bass of the music bed
+      viewI.rim.intensity = 0.35 + 1.1 * env("bass", t);
+      viewO.rim.intensity = 0.2 + 0.5 * env("bass", t);
+      viewO.renderer.render(viewO.scene, viewO.camera);
+      viewI.renderer.render(viewI.scene, viewI.camera);
+    }
+    window.__xMesh = { render };
+    render(window.__xState ? window.__xState.t : 0);
+    window.__xMeshResolve();
+  </script>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+
+      // ---- measure once ------------------------------------------------------------------
+      // layout units, not screen pixels, so the numbers hold at any preview zoom
+      const cardEl = $("x-card-i");
+      const wrapEl = $("x-wrap-i");
+      const wrapCx = wrapEl.offsetLeft + wrapEl.offsetWidth / 2; // inside the card
+      const wrapCy = wrapEl.offsetTop + wrapEl.offsetHeight / 2;
+      // where the surviving mesh settles: right of the title lockup
+      const TARGET = { x: 1390, y: 540 };
+      const dx = TARGET.x - (cardEl.offsetLeft + wrapCx);
+      const dy = TARGET.y - (cardEl.offsetTop + wrapCy);
+      gsap.set("#x-card-i", { transformOrigin: wrapCx + "px " + wrapCy + "px" });
+
+      // ---- the 3D scene is a pure function of scene time ---------------------------------
+      const st = { t: 0 };
+      window.__xState = st;
+      tl.to(
+        st,
+        {
+          t: 7.1,
+          duration: 7.1,
+          ease: "none",
+          onUpdate: function () {
+            if (window.__xMesh) window.__xMesh.render(st.t);
+          },
+        },
+        0
+      );
+
+      // ---- scene in: Original, then Improved (beat-grid: 14.30s, 14.75s) -----------------
+      tl.fromTo("#x-card-o", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo("#x-card-i", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.55);
+
+      // ---- strong cue 17.47s (local 3.27s): the cards fall away, the teal mesh stays -----
+      tl.to("#x-card-o", { opacity: 0, x: -40, duration: 0.55, ease: "power2.in" }, 3.27); // beat-locked: 17.47s
+      tl.to(["#x-title-i", "#x-tool-i"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.27);
+      tl.to("#x-card-i", { backgroundColor: "rgba(26,29,39,0)", borderColor: "rgba(45,48,69,0)", duration: 0.55, ease: "power2.inOut" }, 3.27);
+      tl.to("#x-wrap-i", { borderColor: "rgba(45,48,69,0)", duration: 0.55, ease: "power2.inOut" }, 3.27);
+      tl.to("#x-card-i", { x: dx, y: dy, scale: 1.1, duration: 0.95, ease: "power3.inOut" }, 3.3);
+
+      // ---- strong cue 18.56s (local 4.36s): the name lands -----------------------------------
+      tl.fromTo(
+        ["#x-w1", "#x-w2"],
+        { opacity: 0, filter: "blur(10px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out", stagger: 0.09 },
+        4.36 // beat-locked: 18.56s
+      );
+      tl.fromTo("#x-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 4.7);
+      tl.fromTo("#x-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 5.05);
+
+      // audio-reactive: a soft pool of the accent behind the lockup breathes with the bed
+      tl.set("#x-halo", { opacity: 0, x: 200, y: 212 }, 0);
+      tl.to("#x-halo", { opacity: 0.35, duration: 0.3, ease: "power1.out" }, 4.36);
+      for (let t = 4.7; t < 7.0; t += 0.1) {
+        const a = window.__AUDIO_ENV.bass;
+        const i = Math.max(0, Math.min(a.length - 1, Math.round((14.2 + t) * window.__AUDIO_ENV.fps)));
+        tl.to("#x-halo", { opacity: 0.2 + 0.4 * a[i], duration: 0.1, ease: "none" }, t);
+      }
+
+      window.__timelines["mesh"] = tl;
+    })();
+  </script>
+</template>
