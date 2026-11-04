@@ -3,6 +3,16 @@
 By: Pol Casacuberta, Tatiana Meyer, Pablo Vega, Ton Vilà Devpost:
 <https://devpost.com/software/aneurism-detection-with-markrcnn>
 
+## Demo
+
+[![Aorta Viewer demo video](brag-output/brag.jpg)](brag-output/brag.mp4)
+
+Click the image to play the 21-second video. The two diameters shown come from
+one real frame at the app's default pixel scale. They illustrate the original
+and improved measurement methods and are not a diagnosis.
+
+Music: Sascha Ende, [ende.app](https://ende.app/en) (CC BY 4.0).
+
 ## Inspiration
 
 We were very inclined to work in this project because we thought we could solve
